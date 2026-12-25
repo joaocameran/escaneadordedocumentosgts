@@ -9,17 +9,20 @@
 <title>Scanner de documentos</title>
 <meta name="claude:search" content="Scanner de documentos pela câmera do celular. A pessoa fotografa papéis, ajusta os cantos, aplica filtro e salva um PDF sem marca d’água. Alternativa simples ao CamScanner.">
 <style>
-:root{--bg:#e9eef2;--card:#fff;--ink:#16232e;--mute:#566673;--acc:#0b6b58;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10181f;--card:#1b2730;--ink:#e8eef2;--mute:#9fb0bc;--acc:#4fd1b0;--on:#06251e;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#10181f;--card:#1b2730;--ink:#e8eef2;--mute:#9fb0bc;--acc:#4fd1b0;--on:#06251e;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif}
-main{max-width:520px;margin:auto;padding:16px}h1{font-size:1.4rem;margin:4px 0}p{color:var(--mute)}
-button,label.b{display:block;width:100%;padding:14px;margin:8px 0;border:2px solid var(--acc);border-radius:10px;background:var(--acc);color:var(--on);font:600 1rem system-ui;text-align:center;cursor:pointer}
-.s{background:transparent;color:var(--ink)}.row{display:flex;gap:8px}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
-label:focus-within{outline:3px solid var(--ink)}[hidden]{display:none!important}
-canvas{display:block;max-width:100%;margin:auto;touch-action:none}
-#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-figure{margin:0;background:var(--card);padding:8px;border-radius:8px}figure img{width:100%}figure button{padding:6px;margin:4px 0 0}
+:root{--bg:#f5f7f8;--card:#fff;--ink:#101c24;--mute:#64747f;--line:#dde4e8;--acc:#0b6b58;--on:#fff;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e161b;--card:#17222a;--ink:#eaf0f3;--mute:#93a5b0;--line:#26343e;--acc:#48d3ae;--on:#05241c;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e161b;--card:#17222a;--ink:#eaf0f3;--mute:#93a5b0;--line:#26343e;--acc:#48d3ae;--on:#05241c;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:24px 20px}h1{font-size:1.6rem;letter-spacing:-.02em;margin:0 0 20px}p{color:var(--mute)}
+#hint{margin:0 0 20px;padding:56px 32px;text-align:center;border-radius:20px;background:linear-gradient(var(--acc),var(--acc)) 16px 16px/28px 3px,linear-gradient(var(--acc),var(--acc)) 16px 16px/3px 28px,linear-gradient(var(--acc),var(--acc)) right 16px top 16px/28px 3px,linear-gradient(var(--acc),var(--acc)) right 16px top 16px/3px 28px,linear-gradient(var(--acc),var(--acc)) 16px calc(100% - 16px)/28px 3px,linear-gradient(var(--acc),var(--acc)) 16px calc(100% - 16px)/3px 28px,linear-gradient(var(--acc),var(--acc)) right 16px bottom 16px/28px 3px,linear-gradient(var(--acc),var(--acc)) right 16px bottom 16px/3px 28px,var(--card);background-repeat:no-repeat}
+button,label.b{display:block;width:100%;padding:15px;margin:10px 0;border:1px solid var(--acc);border-radius:14px;background:var(--acc);color:var(--on);font:600 1rem system-ui;text-align:center;cursor:pointer}
+button.s,label.s{background:var(--card);border-color:var(--line);color:var(--ink)}button:active,label.b:active{opacity:.75}
+.row{display:flex;gap:10px}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+select{width:100%;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit}
+label:focus-within,button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+canvas{display:block;max-width:100%;margin:auto;touch-action:none;border-radius:12px}
+#list{display:grid;grid-template-columns:1fr 1fr;gap:12px}#list:not(:empty){margin-bottom:20px}
+figure{margin:0;background:var(--card);padding:8px;border-radius:14px;border:1px solid var(--line)}figure img{width:100%;border-radius:8px}figure button{padding:8px;margin:6px 0 0;font-size:.85rem}
 </style>
 </head>
 <body>
